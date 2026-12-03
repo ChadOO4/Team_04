@@ -47,8 +47,8 @@ public static class SampleData
         new()
         {
             Id = 1, Name = "Infusion pump risk review", DeviceName = "InfuSafe 300",
-            SharedDate = new DateTime(2026, 10, 12), Status = "Available", CustomerUsername = "customer1",
-            SharedBy = "ANDtr - Alex (Risk Analyst)", AccessExpires = new DateTime(2027, 1, 12),
+            SharedDate = new DateTime(2026, 10, 12), Status = "Available", CustomerUsername = "Chaudhry",
+            SharedBy = "ANDtr - Henri (Risk Analyst)", AccessExpires = new DateTime(2027, 1, 12),
             RiskLevel = "High", RecallReference = "RC-2026-0412", ModelNumber = "IS-300-B", LotCode = "LOT-77421",
             Summary = "A software fault may cause the pump to deliver an incorrect flow rate after a battery change.",
             PotentialRisks = "Over- or under-infusion of medication, which could lead to patient harm.",
@@ -61,7 +61,7 @@ public static class SampleData
         new()
         {
             Id = 2, Name = "Pacemaker battery review", DeviceName = "CardioPace X2",
-            SharedDate = new DateTime(2026, 9, 3), Status = "Expired", CustomerUsername = "customer1",
+            SharedDate = new DateTime(2026, 9, 3), Status = "Expired", CustomerUsername = "Chaudhry",
             SharedBy = "ANDtr - Alex (Risk Analyst)", AccessExpires = new DateTime(2026, 10, 3),
             RiskLevel = "Medium", RecallReference = "RC-2026-0377", ModelNumber = "CP-X2", LotCode = "LOT-55120",
             Summary = "Batteries in one lot may deplete earlier than expected.",
@@ -71,7 +71,7 @@ public static class SampleData
         new()
         {
             Id = 3, Name = "Ventilator alarm review", DeviceName = "AirAssist V5",
-            SharedDate = new DateTime(2026, 10, 28), Status = "Available", CustomerUsername = "customer2",
+            SharedDate = new DateTime(2026, 10, 28), Status = "Available", CustomerUsername = "Akhsha",
             SharedBy = "ANDtr - Alex (Risk Analyst)", AccessExpires = null,
             RiskLevel = "High", RecallReference = "RC-2026-0450", ModelNumber = "AV-5", LotCode = "LOT-90311",
             Summary = "The low-pressure alarm may not sound when a circuit disconnects.",

@@ -1,16 +1,20 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AndtrWeb.Models;
 
 namespace AndtrWeb.Controllers;
 
+[Authorize(Roles = "Customer")]
 public class CustomerController : Controller
 {
-    // Temporary: pretend customer1 is logged in (replace with real login later)
-    private const string CurrentUser = "customer1";
+    private string CurrentUser => User.Identity!.Name!;
+    private string DisplayName => User.FindFirstValue(ClaimTypes.GivenName) ?? CurrentUser;
 
     private SharedReview? FindMine(int id) =>
         SampleData.Reviews.FirstOrDefault(r => r.Id == id && r.CustomerUsername == CurrentUser);
 
+    
     public IActionResult Dashboard(string? search)
     {
         var mine = SampleData.Reviews.Where(r => r.CustomerUsername == CurrentUser);
@@ -22,7 +26,7 @@ public class CustomerController : Controller
 
         var vm = new CustomerDashboardViewModel
         {
-            CustomerName = "Customer One",
+            CustomerName = DisplayName,
             Search = search,
             Reviews = mine.OrderByDescending(r => r.SharedDate).ToList()
         };
@@ -65,7 +69,7 @@ public class CustomerController : Controller
 
         review.Comments.Add(new ReviewComment
         {
-            Author = "Customer One",
+            Author = DisplayName,
             Role = "Customer",
             Text = text.Trim().Length > 1000 ? text.Trim()[..1000] : text.Trim(),
             Date = DateTime.Now
