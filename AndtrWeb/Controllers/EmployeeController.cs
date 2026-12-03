@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AndtrWeb.Models;
 
 namespace AndtrWeb.Controllers;
 
+[Authorize(Roles = "Employee")]
 public class EmployeeController : Controller
 {
     private const int PageSize = 15;

@@ -45,3 +45,17 @@ footer { text-align: center; padding: 1rem; border-top: 1px solid #d5dbe3; }
 .muted { color: #667; font-size: .9rem; }
 textarea { width: 100%; padding: .5rem; margin: .5rem 0; box-sizing: border-box; font: inherit; }
 button.btn { border: 0; cursor: pointer; }
+
+/* Login page theme */
+.login-theme { min-height: 100vh; display: flex; flex-direction: column; color: #e8f6fb;
+    background: #0b1a26 url("../images/login-heart.jpg") 68% center / cover no-repeat fixed; }
+.login-theme .topbar { background: rgba(7, 20, 31, .75); border-bottom: 1px solid rgba(126, 220, 240, .25); }
+.login-theme .page.login { width: calc(100% - 2rem); box-sizing: border-box; padding: 0; margin: auto auto auto 7%; }
+.login-theme .panel { background: rgba(8, 24, 37, .78); border: 1px solid rgba(126, 220, 240, .4); border-radius: 12px;
+    padding: 1.4rem 1.6rem; backdrop-filter: blur(8px); box-shadow: 0 0 30px rgba(60, 190, 225, .2); }
+.login-theme .muted { color: #a9cbd8; }
+.login-theme input { background: rgba(255, 255, 255, .08); border: 1px solid rgba(126, 220, 240, .4); border-radius: 6px; color: #fff; }
+.login-theme input:focus { outline: 2px solid #7edcf0; }
+.login-theme .btn { background: #7edcf0; color: #062033; font-weight: 600; }
+.login-theme .field-error { color: #ffb3b8; }
+@media (max-width: 700px) { .login-theme .page.login { margin: auto; } }
