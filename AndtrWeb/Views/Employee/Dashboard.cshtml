@@ -1,0 +1,68 @@
+@model AndtrWeb.Models.CustomerDashboardViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@Model.CustomerName</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<section class="welcome">
+    <h1>Welcome, @Model.CustomerName</h1>
+    <p>View and manage risk reviews.</p>
+</section>
+
+<form asp-controller="Employee" asp-action="Dashboard" method="get" class="search">
+    <input name="search" value="@Model.Search" placeholder="Search risk reviews..." />
+    <button type="submit">Search</button>
+</form>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h3>Navigation</h3>
+        <ul>
+            <li class="active"><a asp-controller="Employee" asp-action="Dashboard">🏠 Dashboard</a></li>
+            <li><a href="#">💬 Comments</a></li>
+            <li><a href="#">🔔 Notification</a></li>
+            <li><a href="#">👤 My Profile</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <h3>Risk Reviews</h3>
+        @if (!Model.Reviews.Any())
+        {
+            <p>No risk reviews found.</p>
+        }
+        @foreach (var r in Model.Reviews)
+        {
+            <article class="card">
+                <p><b>Review:</b> @r.Name</p>
+                <p><b>Device:</b> @r.DeviceName</p>
+                <p><b>Shared:</b> @r.SharedDate.ToString("dd MMM yyyy")</p>
+                <p><b>Status:</b> <span class="badge @r.Status">@r.Status</span></p>
+                <a class="btn" href="#">View Details</a>
+            </article>
+        }
+    </main>
+</div>
+
+<a class="fab" asp-controller="Employee" asp-action="Search">🛡 Risk Reviews</a>
+
+<footer>
+    <a href="#">Help</a> | <a href="#">Privacy</a> | <a href="#">Contact Support</a>
+</footer>
+</body>
+</html>
