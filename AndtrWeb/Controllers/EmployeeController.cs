@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AndtrWeb.Models;
@@ -8,6 +9,24 @@ namespace AndtrWeb.Controllers;
 public class EmployeeController : Controller
 {
     private const int PageSize = 15;
+    
+    public IActionResult Dashboard(string? search)
+    {
+        var reviews = SampleData.Reviews.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+            reviews = reviews.Where(r =>
+                r.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                r.DeviceName.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+        var vm = new CustomerDashboardViewModel
+        {
+            CustomerName = User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name!,
+            Search = search,
+            Reviews = reviews.OrderByDescending(r => r.SharedDate).ToList()
+        };
+        return View(vm);
+    }
 
     public IActionResult Search(string? q, int? recallClass, string? status, int page = 1)
     {

@@ -55,6 +55,6 @@ public class AccountController : Controller
     public IActionResult AccessDenied() => View();
 
     private IActionResult RedirectToHome(bool isEmployee) => isEmployee
-        ? RedirectToAction("Search", "Employee")
+        ? RedirectToAction("Dashboard", "Employee")
         : RedirectToAction("Dashboard", "Customer");
 }
