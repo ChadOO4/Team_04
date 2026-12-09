@@ -1,0 +1,51 @@
+@model List<AndtrWeb.Models.SharedReview>
+@{
+    Layout = null;
+    ViewData["Active"] = "Comments";
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+    var all = Model.SelectMany(r => r.Comments.Select(c => new { Review = r, Comment = c }))
+        .OrderByDescending(x => x.Comment.Date).ToList();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comments</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<div class="layout">
+    <partial name="_CustomerNav" />
+    <main>
+        <h3>Comments</h3>
+        @if (!all.Any())
+        {
+            <p class="muted">You have no comments yet. Open a review and choose "Ask a Question" to start a conversation.</p>
+        }
+        @foreach (var x in all)
+        {
+            <article class="card wide-card">
+                <p><b>Review:</b> @x.Review.Name</p>
+                <div class="comment @x.Comment.Role">
+                    <b>@x.Comment.Role</b> &mdash;
+                    <span class="muted">@x.Comment.Author, @x.Comment.Date.ToString("dd MMM yyyy HH:mm")</span>
+                    <p>@x.Comment.Text</p>
+                </div>
+                <a class="btn" asp-controller="Customer" asp-action="Comments" asp-route-id="@x.Review.Id">Open conversation</a>
+            </article>
+        }
+    </main>
+</div>
+
+<partial name="_CustomerFooter" />
+</body>
+</html>

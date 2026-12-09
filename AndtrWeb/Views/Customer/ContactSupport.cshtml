@@ -1,0 +1,56 @@
+@model AndtrWeb.Models.SupportRequestViewModel
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Support</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<div class="layout">
+    <partial name="_CustomerNav" />
+    <main>
+        <h3>Contact Support</h3>
+
+        @if (TempData["Message"] is string ok)
+        {
+            <div class="alert success" role="status">@ok</div>
+        }
+
+        <section class="card wide-card">
+            <p class="muted">Ask a question about a review or about using the platform.</p>
+            <form asp-controller="Customer" asp-action="ContactSupport" method="post" class="support-form">
+                <label asp-for="Subject"></label>
+                <input asp-for="Subject" maxlength="100" />
+                <span asp-validation-for="Subject" class="field-error"></span>
+
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message" rows="5" maxlength="1000"></textarea>
+                <span asp-validation-for="Message" class="field-error"></span>
+
+                <button type="submit" class="btn">Send message</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<partial name="_CustomerFooter" />
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

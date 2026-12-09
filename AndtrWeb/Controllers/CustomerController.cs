@@ -14,7 +14,9 @@ public class CustomerController : Controller
     private SharedReview? FindMine(int id) =>
         SampleData.Reviews.FirstOrDefault(r => r.Id == id && r.CustomerUsername == CurrentUser);
 
-    
+    private List<SharedReview> MyReviews() =>
+        SampleData.Reviews.Where(r => r.CustomerUsername == CurrentUser).ToList();
+
     public IActionResult Dashboard(string? search)
     {
         var mine = SampleData.Reviews.Where(r => r.CustomerUsername == CurrentUser);
@@ -77,5 +79,83 @@ public class CustomerController : Controller
 
         TempData["Message"] = "Your comment has been sent.";
         return RedirectToAction("Comments", new { id });
+    }
+
+    public IActionResult MyComments() => View(MyReviews());
+
+    public IActionResult Notifications()
+    {
+        var items = new List<CustomerNotification>();
+        foreach (var r in MyReviews())
+        {
+            items.Add(new CustomerNotification
+            {
+                Kind = "Shared", ReviewId = r.Id, Date = r.SharedDate,
+                Text = $"\"{r.Name}\" was shared with you by {r.SharedBy}."
+            });
+
+            foreach (var c in r.Comments.Where(c => c.Role == "Employee"))
+                items.Add(new CustomerNotification
+                {
+                    Kind = "Reply", ReviewId = r.Id, Date = c.Date,
+                    Text = $"{c.Author} commented on \"{r.Name}\"."
+                });
+
+            if (r.AccessExpires is DateTime end)
+            {
+                if (end <= DateTime.Now)
+                    items.Add(new CustomerNotification
+                    {
+                        Kind = "Expired", ReviewId = r.Id, Date = end,
+                        Text = $"Your access to \"{r.Name}\" has expired."
+                    });
+                else if (end <= DateTime.Now.AddDays(45))
+                    items.Add(new CustomerNotification
+                    {
+                        Kind = "Expiring", ReviewId = r.Id, Date = DateTime.Now,
+                        Text = $"Your access to \"{r.Name}\" ends on {end:dd MMM yyyy}."
+                    });
+            }
+        }
+        return View(items.OrderByDescending(i => i.Date).ToList());
+    }
+
+    public IActionResult Profile()
+    {
+        var mine = MyReviews();
+        return View(new CustomerProfileViewModel
+        {
+            Username = CurrentUser,
+            DisplayName = DisplayName,
+            Role = "Customer",
+            TotalReviews = mine.Count,
+            AvailableReviews = mine.Count(r => r.Status == "Available"),
+            CommentsSent = mine.Sum(r => r.Comments.Count(c => c.Role == "Customer"))
+        });
+    }
+
+    public IActionResult Help() => View();
+
+    public IActionResult Privacy() => View();
+
+    [HttpGet]
+    public IActionResult ContactSupport() => View(new SupportRequestViewModel());
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult ContactSupport(SupportRequestViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+
+        SupportStore.Requests.Add(new SupportRequest
+        {
+            Username = CurrentUser,
+            Subject = model.Subject.Trim(),
+            Message = model.Message.Trim(),
+            Date = DateTime.Now
+        });
+
+        TempData["Message"] = "Your message has been sent to support.";
+        return RedirectToAction("ContactSupport");
     }
 }

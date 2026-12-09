@@ -101,3 +101,19 @@ button.btn { border: 0; cursor: pointer; }
 @keyframes ecgscroll { to { transform: translateX(-50%); } }
 @media (max-width: 900px) { .layout.with-heart { grid-template-columns: 1fr; } .heart-panel { margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .heart, .ring, .ecg-track { animation: none; } }
+
+/* Customer navigation pages */
+.card.wide-card { max-width: 640px; }
+.profile-list { display: grid; grid-template-columns: 200px 1fr; gap: .6rem 1rem; padding: .4rem 0; }
+.badge.Shared { background: #dfe8f3; }
+.badge.Reply { background: #d4edda; }
+.badge.Expiring { background: #fff3cd; }
+
+/* Help, Privacy and Contact Support */
+.faq details { background: #fff; border: 1px solid #d5dbe3; border-radius: 6px; padding: .6rem 1rem; margin-bottom: .6rem; max-width: 640px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.legal { max-width: 640px; line-height: 1.5; }
+.legal h4 { margin: 1.2rem 0 .2rem; }
+.support-form label { display: block; margin: .8rem 0 .3rem; font-weight: 600; }
+.support-form input { width: 100%; padding: .5rem; box-sizing: border-box; }
+.support-form .btn { margin-top: .8rem; }

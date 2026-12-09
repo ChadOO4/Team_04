@@ -1,0 +1,51 @@
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<div class="layout">
+    <partial name="_CustomerNav" />
+    <main class="faq">
+        <h3>Help</h3>
+        <details>
+            <summary>How do I see the reviews shared with me?</summary>
+            <p>Open your Dashboard. Every review ANDtr has shared with you is listed there. Choose "View Details" to read the risk level, summary, potential risks and recommended actions.</p>
+        </details>
+        <details>
+            <summary>How do I ask a question about a review?</summary>
+            <p>Open the review and choose "Ask a Question", or use the Comments page. Type your message and press "Send Comment". ANDtr staff can reply in the same conversation.</p>
+        </details>
+        <details>
+            <summary>Why is "View Details" greyed out, or why can't I comment?</summary>
+            <p>The review has expired or access has been withdrawn. Contact support if you still need it.</p>
+        </details>
+        <details>
+            <summary>When does my access end?</summary>
+            <p>Some reviews are shared for a limited time. The expiry date is shown on the review details page, and you will see a notification before access ends.</p>
+        </details>
+        <details>
+            <summary>I still need help</summary>
+            <p>Use the <a asp-controller="Customer" asp-action="ContactSupport">Contact Support</a> page to send us a message.</p>
+        </details>
+    </main>
+</div>
+
+<partial name="_CustomerFooter" />
+</body>
+</html>

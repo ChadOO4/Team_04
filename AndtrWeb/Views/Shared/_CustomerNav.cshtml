@@ -1,0 +1,13 @@
+@{
+    var active = ViewData["Active"] as string ?? "";
+    string Cls(string name) => active == name ? "active" : "";
+}
+<aside class="sidebar">
+    <h3>Navigation</h3>
+    <ul>
+        <li class="@Cls("Dashboard")"><a asp-controller="Customer" asp-action="Dashboard">🏠 Dashboard</a></li>
+        <li class="@Cls("Comments")"><a asp-controller="Customer" asp-action="MyComments">💬 Comments</a></li>
+        <li class="@Cls("Notifications")"><a asp-controller="Customer" asp-action="Notifications">🔔 Notification</a></li>
+        <li class="@Cls("Profile")"><a asp-controller="Customer" asp-action="Profile">👤 My Profile</a></li>
+    </ul>
+</aside>
