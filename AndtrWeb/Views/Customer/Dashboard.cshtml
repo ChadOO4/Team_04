@@ -26,7 +26,10 @@
     <button type="submit">Search</button>
 </form>
 
-<div class="layout">
+@{
+    var showHeart = User.Identity?.Name == "Chaudhry";
+}
+<div class="layout @(showHeart ? "with-heart" : "")">
     <aside class="sidebar">
         <h3>Navigation</h3>
         <ul>
@@ -62,6 +65,23 @@
             </article>
         }
     </main>
+@if (showHeart)
+    {
+        <aside class="heart-panel" aria-label="Animated heart monitor">
+            <div class="heart-stage">
+                <svg class="heart-rings" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="ring ring-dash" cx="100" cy="100" r="92"/>
+                    <circle class="ring ring-pulse" cx="100" cy="100" r="74"/>
+                </svg>
+                <img class="heart" src="~/images/heart-real.png" alt="" />
+            </div>
+            <div class="ecg" aria-hidden="true">
+                <svg class="ecg-track" viewBox="0 0 1200 100" preserveAspectRatio="none">
+                    <path d="M0 60 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18 h40 l8 -8 l8 8 h14 l6 6 l8 -56 l8 86 l8 -36 h12 q10 -16 20 0 h18"/>
+                </svg>
+            </div>
+        </aside>
+    }
 </div>
 
 <footer>
