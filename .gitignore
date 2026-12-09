@@ -6,3 +6,7 @@ riderModule.iml
 /_ReSharper.Caches/
 origin/main
 .idea/
+/.vs
+/AndtrWeb/.vs
+/AndtrWeb/AndtrWeb.csproj
+*.user
