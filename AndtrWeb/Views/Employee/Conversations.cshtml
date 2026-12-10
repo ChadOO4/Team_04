@@ -1,0 +1,55 @@
+@model List<AndtrWeb.Models.SharedReview>
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conversations</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform - Employee</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<nav class="breadcrumb">
+    <a asp-controller="Employee" asp-action="Dashboard">Dashboard</a> &gt; <span>Conversations</span>
+</nav>
+
+<div class="page">
+    <section class="panel">
+        <h1>Conversations</h1>
+        <p class="muted">Customer questions and your replies. Reviews waiting for an answer are marked.</p>
+    </section>
+
+    @foreach (var r in Model)
+    {
+        var last = r.Comments.OrderBy(c => c.Date).LastOrDefault();
+        var awaiting = last is not null && last.Role == "Customer";
+        var snippet = last is null ? "" : (last.Text.Length > 80 ? last.Text[..80] + "..." : last.Text);
+
+        <section class="panel">
+            <p><b>@r.Name</b> &mdash; @r.DeviceName</p>
+            <p class="muted">Customer: @r.CustomerUsername | Risk: <span class="risk @r.RiskLevel">@r.RiskLevel</span> | @r.Comments.Count comment(s)</p>
+            @if (last is not null)
+            {
+                <p class="muted">Latest: @last.Author (@last.Role), @last.Date.ToString("dd MMM yyyy HH:mm") - @snippet</p>
+            }
+            @if (awaiting)
+            {
+                <p><span class="badge Awaiting">Awaiting reply</span></p>
+            }
+            <a class="btn" asp-controller="Employee" asp-action="Conversation" asp-route-id="@r.Id">Open conversation</a>
+        </section>
+    }
+</div>
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -5,13 +6,15 @@ using AndtrWeb.Models;
 
 namespace AndtrWeb.Controllers;
 
-[Authorize(Roles = "Employee")]
+[Authorize(AuthenticationSchemes = "Employee", Roles = "Employee")]
 public class EmployeeController : Controller
 {
     private const int PageSize = 15;
 
     private static readonly string[] RiskLevels = { "Low", "Medium", "High" };
     private static readonly string[] Statuses = { "Available", "Expired", "Unavailable" };
+
+    private string DisplayName => User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name!;
 
     public IActionResult Dashboard(string? search)
     {
@@ -24,7 +27,7 @@ public class EmployeeController : Controller
 
         var vm = new CustomerDashboardViewModel
         {
-            CustomerName = User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name!,
+            CustomerName = DisplayName,
             Search = search,
             Reviews = reviews.OrderByDescending(r => r.SharedDate).ToList()
         };
@@ -58,6 +61,47 @@ public class EmployeeController : Controller
 
         TempData["Message"] = $"Updated \"{review.Name}\" for {review.CustomerUsername}.";
         return RedirectToAction("Dashboard");
+    }
+
+    public IActionResult Conversations()
+    {
+        var reviews = SampleData.Reviews
+            .OrderByDescending(r => r.Comments.Any() ? r.Comments.Max(c => c.Date) : r.SharedDate)
+            .ToList();
+        return View(reviews);
+    }
+
+    public IActionResult Conversation(int id)
+    {
+        var review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
+        if (review is null) return NotFound();
+        return View(review);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Reply(int id, string text)
+    {
+        var review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
+        if (review is null) return NotFound();
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            TempData["Error"] = "Please type a reply before sending.";
+            return RedirectToAction("Conversation", new { id });
+        }
+
+        var clean = text.Trim();
+        review.Comments.Add(new ReviewComment
+        {
+            Author = DisplayName,
+            Role = "Employee",
+            Text = clean.Length > 1000 ? clean[..1000] : clean,
+            Date = DateTime.Now
+        });
+
+        TempData["Message"] = "Your reply has been sent.";
+        return RedirectToAction("Conversation", new { id });
     }
 
     public IActionResult Search(string? q, int? recallClass, string? status, int page = 1)

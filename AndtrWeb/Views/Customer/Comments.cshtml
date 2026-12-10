@@ -37,7 +37,7 @@
         <div class="alert error" role="alert">@err</div>
     }
 
-    <section class="panel">
+    <section class="panel" id="conversation">
         <h2>Conversation</h2>
 
         @if (!Model.Comments.Any())
@@ -90,6 +90,23 @@
         }
     </section>
 </div>
+
+<script>
+(function () {
+    var box = document.getElementById("conversation");
+    if (!box) return;
+    setInterval(function () {
+        fetch(window.location.href, { credentials: "same-origin", cache: "no-store" })
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, "text/html");
+                var fresh = doc.getElementById("conversation");
+                if (fresh && fresh.innerHTML !== box.innerHTML) box.innerHTML = fresh.innerHTML;
+            })
+            .catch(function () { });
+    }, 4000);
+})();
+</script>
 
 <partial name="_CustomerFooter" />
 </body>

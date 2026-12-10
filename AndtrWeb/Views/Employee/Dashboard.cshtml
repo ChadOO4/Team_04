@@ -34,7 +34,7 @@
         <h3>Navigation</h3>
         <ul>
             <li class="active"><a asp-controller="Employee" asp-action="Dashboard">🏠 Dashboard</a></li>
-            <li><a href="#">💬 Comments</a></li>
+            <li><a asp-controller="Employee" asp-action="Conversations">💬 Comments</a></li>
             <li><a href="#">🔔 Notification</a></li>
             <li><a href="#">👤 My Profile</a></li>
         </ul>
@@ -60,6 +60,7 @@
                 <p><b>Shared:</b> @r.SharedDate.ToString("dd MMM yyyy")</p>
                 <p><b>Status:</b> <span class="badge @r.Status">@r.Status</span></p>
                 <a class="btn" asp-controller="Employee" asp-action="EditReview" asp-route-id="@r.Id">Edit review</a>
+                <a class="btn secondary" asp-controller="Employee" asp-action="Conversation" asp-route-id="@r.Id">Conversation (@r.Comments.Count)</a>
             </article>
         }
     </main>

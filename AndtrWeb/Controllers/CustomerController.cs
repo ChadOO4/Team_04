@@ -1,11 +1,13 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AndtrWeb.Models;
 
+
 namespace AndtrWeb.Controllers;
 
-[Authorize(Roles = "Customer")]
+[Authorize(AuthenticationSchemes = "Customer", Roles = "Customer")]
 public class CustomerController : Controller
 {
     private string CurrentUser => User.Identity!.Name!;
