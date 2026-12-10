@@ -55,6 +55,12 @@
         <a class="btn" asp-controller="Customer" asp-action="Dashboard">Back to Shared Findings</a>
         <a class="btn secondary" asp-controller="Customer" asp-action="Comments" asp-route-id="@Model.Id">Ask a Question</a>
     </section>
+
+    <section class="panel" id="comments">
+        <h2>Comments (@Model.Comments.Count)</h2>
+        <p>View the conversation with ANDtr staff or ask a question about this finding.</p>
+        <a class="btn" asp-controller="Customer" asp-action="Comments" asp-route-id="@Model.Id">View conversation / Go to comments</a>
+    </section>
 </div>
 
 <partial name="_CustomerFooter" />
