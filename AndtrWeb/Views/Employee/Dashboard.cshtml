@@ -42,6 +42,10 @@
 
     <main>
         <h3>Risk Reviews</h3>
+        @if (TempData["Message"] is string ok)
+        {
+            <div class="alert success" role="status">@ok</div>
+        }
         @if (!Model.Reviews.Any())
         {
             <p>No risk reviews found.</p>
@@ -51,9 +55,11 @@
             <article class="card">
                 <p><b>Review:</b> @r.Name</p>
                 <p><b>Device:</b> @r.DeviceName</p>
+                <p><b>Customer:</b> @r.CustomerUsername</p>
+                <p><b>Risk:</b> <span class="risk @r.RiskLevel">@r.RiskLevel</span></p>
                 <p><b>Shared:</b> @r.SharedDate.ToString("dd MMM yyyy")</p>
                 <p><b>Status:</b> <span class="badge @r.Status">@r.Status</span></p>
-                <a class="btn" href="#">View Details</a>
+                <a class="btn" asp-controller="Employee" asp-action="EditReview" asp-route-id="@r.Id">Edit review</a>
             </article>
         }
     </main>

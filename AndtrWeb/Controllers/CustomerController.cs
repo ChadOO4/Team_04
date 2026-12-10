@@ -19,18 +19,34 @@ public class CustomerController : Controller
 
     public IActionResult Dashboard(string? search)
     {
-        var mine = SampleData.Reviews.Where(r => r.CustomerUsername == CurrentUser);
+        var all = MyReviews();
+        var mine = all.AsEnumerable();
 
         if (!string.IsNullOrWhiteSpace(search))
             mine = mine.Where(r =>
                 r.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
                 r.DeviceName.Contains(search, StringComparison.OrdinalIgnoreCase));
 
+        // "Active" = available and not past its expiry date
+        var active = all.Where(r => r.CanComment).ToList();
+        var nextEnd = active.Where(r => r.AccessExpires != null)
+            .Select(r => r.AccessExpires!.Value)
+            .OrderBy(d => d)
+            .FirstOrDefault();
+
         var vm = new CustomerDashboardViewModel
         {
             CustomerName = DisplayName,
             Search = search,
-            Reviews = mine.OrderByDescending(r => r.SharedDate).ToList()
+            Reviews = mine.OrderByDescending(r => r.SharedDate).ToList(),
+            ActiveReviews = active.Count,
+            HighRiskActive = active.Count(r => r.RiskLevel == "High"),
+            ExpiringSoon = active.Count(r => r.AccessExpires != null && r.AccessExpires <= DateTime.Now.AddDays(45)),
+            EmployeeComments = all.Sum(r => r.Comments.Count(c => c.Role == "Employee")),
+            DaysToNextExpiry = nextEnd == default ? null : (int)Math.Ceiling((nextEnd - DateTime.Now).TotalDays),
+            HighestActiveRisk = active.Any(r => r.RiskLevel == "High") ? "High"
+                : active.Any(r => r.RiskLevel == "Medium") ? "Medium"
+                : active.Any() ? "Low" : "None"
         };
         return View(vm);
     }

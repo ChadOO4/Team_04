@@ -1,0 +1,69 @@
+@model AndtrWeb.Models.SharedReview
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit review</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform - Employee</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<nav class="breadcrumb">
+    <a asp-controller="Employee" asp-action="Dashboard">Dashboard</a> &gt; <span>Edit review</span>
+</nav>
+
+<div class="page">
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert error" role="alert">@err</div>
+    }
+
+    <section class="panel">
+        <h1>Edit review</h1>
+        <p><b>Review:</b> @Model.Name</p>
+        <p><b>Device:</b> @Model.DeviceName</p>
+        <p><b>Shared with:</b> @Model.CustomerUsername</p>
+    </section>
+
+    <section class="panel">
+        <form asp-controller="Employee" asp-action="EditReview" asp-route-id="@Model.Id" method="post" class="support-form">
+            <label for="riskLevel">Risk level</label>
+            <select id="riskLevel" name="riskLevel">
+                @foreach (var level in new[] { "Low", "Medium", "High" })
+                {
+                    <option value="@level" selected="@(Model.RiskLevel == level)">@level</option>
+                }
+            </select>
+
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                @foreach (var s in new[] { "Available", "Expired", "Unavailable" })
+                {
+                    <option value="@s" selected="@(Model.Status == s)">@s</option>
+                }
+            </select>
+
+            <label for="accessExpires">Access expires (optional)</label>
+            <input id="accessExpires" type="date" name="accessExpires" value="@(Model.AccessExpires?.ToString("yyyy-MM-dd"))" />
+
+            <div class="form-actions">
+                <a class="btn secondary" asp-controller="Employee" asp-action="Dashboard">Cancel</a>
+                <button type="submit" class="btn">Save changes</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

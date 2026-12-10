@@ -9,7 +9,10 @@ namespace AndtrWeb.Controllers;
 public class EmployeeController : Controller
 {
     private const int PageSize = 15;
-    
+
+    private static readonly string[] RiskLevels = { "Low", "Medium", "High" };
+    private static readonly string[] Statuses = { "Available", "Expired", "Unavailable" };
+
     public IActionResult Dashboard(string? search)
     {
         var reviews = SampleData.Reviews.AsEnumerable();
@@ -26,6 +29,35 @@ public class EmployeeController : Controller
             Reviews = reviews.OrderByDescending(r => r.SharedDate).ToList()
         };
         return View(vm);
+    }
+
+    [HttpGet]
+    public IActionResult EditReview(int id)
+    {
+        var review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
+        if (review is null) return NotFound();
+        return View(review);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult EditReview(int id, string riskLevel, string status, DateTime? accessExpires)
+    {
+        var review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
+        if (review is null) return NotFound();
+
+        if (!RiskLevels.Contains(riskLevel) || !Statuses.Contains(status))
+        {
+            TempData["Error"] = "Please choose a valid risk level and status.";
+            return RedirectToAction("EditReview", new { id });
+        }
+
+        review.RiskLevel = riskLevel;
+        review.Status = status;
+        review.AccessExpires = accessExpires;
+
+        TempData["Message"] = $"Updated \"{review.Name}\" for {review.CustomerUsername}.";
+        return RedirectToAction("Dashboard");
     }
 
     public IActionResult Search(string? q, int? recallClass, string? status, int page = 1)
