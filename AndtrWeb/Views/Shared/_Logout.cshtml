@@ -1,3 +1,4 @@
 <form asp-controller="Account" asp-action="Logout" method="post" class="logout">
+    <input type="hidden" name="scheme" value="@(User.IsInRole("Employee") ? "Employee" : "Customer")" />
     <button type="submit">Logout</button>
 </form>

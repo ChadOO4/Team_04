@@ -139,3 +139,5 @@ button.btn { border: 0; cursor: pointer; }
 .stat.warn .num { color: #8a6200; }
 
 .support-form select { width: 100%; padding: .5rem; box-sizing: border-box; }
+
+.badge.Awaiting { background: #f8d7da; font-weight: 600; }

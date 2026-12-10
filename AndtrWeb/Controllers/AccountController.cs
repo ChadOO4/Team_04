@@ -1,6 +1,5 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using AndtrWeb.Models;
 
@@ -9,13 +8,7 @@ namespace AndtrWeb.Controllers;
 public class AccountController : Controller
 {
     [HttpGet]
-    public IActionResult Login(string? returnUrl)
-    {
-        if (User.Identity?.IsAuthenticated == true)
-            return RedirectToHome(User.IsInRole("Employee"));
-
-        return View(new LoginViewModel { ReturnUrl = returnUrl });
-    }
+    public IActionResult Login(string? returnUrl) => View(new LoginViewModel { ReturnUrl = returnUrl });
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -36,25 +29,27 @@ public class AccountController : Controller
             new(ClaimTypes.GivenName, user.DisplayName),
             new(ClaimTypes.Role, user.Role)
         };
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
+
+        // One sign-in cookie per role ("Customer" or "Employee"), so both can be signed in at once
+        var identity = new ClaimsIdentity(claims, user.Role);
+        await HttpContext.SignInAsync(user.Role, new ClaimsPrincipal(identity));
 
         // Only follow return addresses that stay inside this site
         if (Url.IsLocalUrl(model.ReturnUrl)) return LocalRedirect(model.ReturnUrl!);
-        return RedirectToHome(user.Role == "Employee");
+
+        return user.Role == "Employee"
+            ? RedirectToAction("Dashboard", "Employee")
+            : RedirectToAction("Dashboard", "Customer");
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Logout()
+    public async Task<IActionResult> Logout(string? scheme)
     {
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        if (scheme == "Employee" || scheme == "Customer")
+            await HttpContext.SignOutAsync(scheme);
         return RedirectToAction("Login");
     }
 
     public IActionResult AccessDenied() => View();
-
-    private IActionResult RedirectToHome(bool isEmployee) => isEmployee
-        ? RedirectToAction("Dashboard", "Employee")
-        : RedirectToAction("Dashboard", "Customer");
 }

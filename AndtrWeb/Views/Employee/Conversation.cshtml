@@ -1,0 +1,89 @@
+@model AndtrWeb.Models.SharedReview
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conversation - @Model.Name</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform - Employee</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<nav class="breadcrumb">
+    <a asp-controller="Employee" asp-action="Dashboard">Dashboard</a> &gt;
+    <a asp-controller="Employee" asp-action="Conversations">Conversations</a> &gt;
+    <span>@Model.Name</span>
+</nav>
+
+<div class="page">
+    <section class="panel">
+        <p><b>Review:</b> @Model.Name</p>
+        <p><b>Device:</b> @Model.DeviceName</p>
+        <p><b>Customer:</b> @Model.CustomerUsername | <b>Risk:</b> <span class="risk @Model.RiskLevel">@Model.RiskLevel</span></p>
+    </section>
+
+    @if (TempData["Message"] is string ok)
+    {
+        <div class="alert success" role="status">@ok</div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="alert error" role="alert">@err</div>
+    }
+
+    <section class="panel" id="conversation">
+        <h2>Conversation</h2>
+        @if (!Model.Comments.Any())
+        {
+            <p class="muted">No comments yet.</p>
+        }
+        @foreach (var c in Model.Comments.OrderBy(c => c.Date))
+        {
+            <div class="comment @c.Role">
+                <b>@c.Role</b> &mdash; <span class="muted">@c.Author, @c.Date.ToString("dd MMM yyyy HH:mm")</span>
+                <p>@c.Text</p>
+            </div>
+        }
+    </section>
+
+    <section class="panel">
+        <h2>Reply</h2>
+        <form asp-controller="Employee" asp-action="Reply" asp-route-id="@Model.Id" method="post">
+            <textarea name="text" rows="4" maxlength="1000" placeholder="Type your reply..." required></textarea>
+            <div class="form-actions">
+                <a class="btn secondary" asp-controller="Employee" asp-action="Conversations">Back to conversations</a>
+                <button type="submit" class="btn">Send reply</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script>
+(function () {
+    var box = document.getElementById("conversation");
+    if (!box) return;
+    setInterval(function () {
+        fetch(window.location.href, { credentials: "same-origin", cache: "no-store" })
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, "text/html");
+                var fresh = doc.getElementById("conversation");
+                if (fresh && fresh.innerHTML !== box.innerHTML) box.innerHTML = fresh.innerHTML;
+            })
+            .catch(function () { });
+    }, 4000);
+})();
+</script>
+</body>
+</html>
