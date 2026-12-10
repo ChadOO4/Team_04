@@ -35,9 +35,15 @@ public class SharedReview
 
 public class CustomerDashboardViewModel
 {
+    public string HighestActiveRisk { get; set; } = "None";
     public string CustomerName { get; set; } = "";
     public string? Search { get; set; }
     public List<SharedReview> Reviews { get; set; } = new();
+    public int ActiveReviews { get; set; }
+    public int HighRiskActive { get; set; }
+    public int ExpiringSoon { get; set; }
+    public int EmployeeComments { get; set; }
+    public int? DaysToNextExpiry { get; set; }
 }
 
 public static class SampleData

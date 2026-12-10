@@ -13,7 +13,7 @@
 <body>
 <header class="topbar">
     <strong>Medical Safety Platform</strong>
-    <nav><a href="#">Profile</a> | <a href="#">Logout</a></nav>
+    <nav><a asp-controller="Customer" asp-action="Profile">Profile</a> | <partial name="_Logout" /></nav>
 </header>
 
 <nav class="breadcrumb">
@@ -91,8 +91,6 @@
     </section>
 </div>
 
-<footer>
-    <a href="#">Help</a> | <a href="#">Privacy</a> | <a href="#">Contact Support</a>
-</footer>
+<partial name="_CustomerFooter" />
 </body>
 </html>

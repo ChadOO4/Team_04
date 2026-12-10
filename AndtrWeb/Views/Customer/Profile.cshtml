@@ -1,0 +1,42 @@
+@model AndtrWeb.Models.CustomerProfileViewModel
+@{
+    Layout = null;
+    ViewData["Active"] = "Profile";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@Model.DisplayName</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<div class="layout">
+    <partial name="_CustomerNav" />
+    <main>
+        <h3>My Profile</h3>
+        <section class="card wide-card">
+            <div class="profile-list">
+                <b>Name</b><span>@Model.DisplayName</span>
+                <b>Username</b><span>@Model.Username</span>
+                <b>Role</b><span>@Model.Role</span>
+                <b>Reviews shared with you</b><span>@Model.TotalReviews</span>
+                <b>Currently available</b><span>@Model.AvailableReviews</span>
+                <b>Comments you have sent</b><span>@Model.CommentsSent</span>
+            </div>
+        </section>
+    </main>
+</div>
+
+<partial name="_CustomerFooter" />
+</body>
+</html>

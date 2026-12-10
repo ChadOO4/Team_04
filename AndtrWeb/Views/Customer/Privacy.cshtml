@@ -1,0 +1,50 @@
+@{
+    Layout = null;
+    var name = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity?.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy</title>
+    <link rel="stylesheet" href="~/css/customer.css" />
+</head>
+<body>
+<header class="topbar">
+    <strong>Medical Safety Platform</strong>
+    <nav class="usermenu">
+        <span class="username">@name</span>
+        <partial name="_Logout" />
+    </nav>
+</header>
+
+<div class="layout">
+    <partial name="_CustomerNav" />
+    <main class="legal">
+        <h3>Privacy</h3>
+        <p class="muted">Prototype notice: this page describes how this student project handles data and should be replaced with an official policy before real use.</p>
+
+        <h4>What we keep</h4>
+        <p>Your username, display name and role, the comments you write on reviews, and any messages you send to support.</p>
+
+        <h4>Why we keep it</h4>
+        <p>To show you the safety reviews shared with you, let you discuss them with ANDtr staff, and answer your questions.</p>
+
+        <h4>Cookies</h4>
+        <p>One sign-in cookie keeps you logged in. It ends after about 30 minutes of inactivity and when you log out. We do not use advertising or tracking cookies.</p>
+
+        <h4>Who can see it</h4>
+        <p>You, and the ANDtr staff who prepare and manage your reviews. Other customers cannot see your reviews or comments.</p>
+
+        <h4>How long it is kept</h4>
+        <p>In this prototype, data is held in memory and is cleared whenever the application restarts.</p>
+
+        <h4>Questions</h4>
+        <p>Send us a message through <a asp-controller="Customer" asp-action="ContactSupport">Contact Support</a>.</p>
+    </main>
+</div>
+
+<partial name="_CustomerFooter" />
+</body>
+</html>
