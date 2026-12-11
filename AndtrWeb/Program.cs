@@ -4,19 +4,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddAuthentication("Customer")
-    .AddCookie("Customer", options =>
+    .AddCookie("Customer", o =>
     {
-        options.Cookie.Name = "ANDtr.Customer";
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        o.Cookie.Name = "ANDtr.Customer";
+        o.LoginPath = "/Account/Login";
+        o.AccessDeniedPath = "/Account/AccessDenied";
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(30);
     })
-    .AddCookie("Employee", options =>
+    .AddCookie("Employee", o =>
     {
-        options.Cookie.Name = "ANDtr.Employee";
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        o.Cookie.Name = "ANDtr.Employee";
+        o.LoginPath = "/Account/Login";
+        o.AccessDeniedPath = "/Account/AccessDenied";
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(30);
     });
 
 var app = builder.Build();
@@ -41,7 +41,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
         name: "default",
-        pattern: "{controller=Customer}/{action=Dashboard}/{id?}")
+        pattern: "{controller=Account}/{action=Login}/{id?}")
     .WithStaticAssets();
 
 

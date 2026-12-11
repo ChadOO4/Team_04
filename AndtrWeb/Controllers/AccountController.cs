@@ -8,7 +8,8 @@ namespace AndtrWeb.Controllers;
 public class AccountController : Controller
 {
     [HttpGet]
-    public IActionResult Login(string? returnUrl) => View(new LoginViewModel { ReturnUrl = returnUrl });
+    public IActionResult Login(string? returnUrl) =>
+        View(new LoginViewModel { ReturnUrl = returnUrl });
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -29,13 +30,14 @@ public class AccountController : Controller
             new(ClaimTypes.GivenName, user.DisplayName),
             new(ClaimTypes.Role, user.Role)
         };
-
-        // One sign-in cookie per role ("Customer" or "Employee"), so both can be signed in at once
+        // The cookie scheme is named after the role: "Customer" or "Employee"
         var identity = new ClaimsIdentity(claims, user.Role);
         await HttpContext.SignInAsync(user.Role, new ClaimsPrincipal(identity));
 
-        // Only follow return addresses that stay inside this site
-        if (Url.IsLocalUrl(model.ReturnUrl)) return LocalRedirect(model.ReturnUrl!);
+        // Follow the return address only if it belongs to this user's own area
+        if (Url.IsLocalUrl(model.ReturnUrl) &&
+            model.ReturnUrl!.StartsWith("/" + user.Role, StringComparison.OrdinalIgnoreCase))
+            return LocalRedirect(model.ReturnUrl);
 
         return user.Role == "Employee"
             ? RedirectToAction("Dashboard", "Employee")
@@ -43,11 +45,10 @@ public class AccountController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout(string? scheme)
     {
-        if (scheme == "Employee" || scheme == "Customer")
-            await HttpContext.SignOutAsync(scheme);
+        // Sign out only the role that pressed Logout
+        await HttpContext.SignOutAsync(scheme == "Employee" ? "Employee" : "Customer");
         return RedirectToAction("Login");
     }
 
