@@ -9,8 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Log in</title>
     <link rel="stylesheet" href="~/css/customer.css" />
+    <link rel="stylesheet" href="~/css/scene.css" />
 </head>
 <body class="login-theme">
+<div class="scene" aria-hidden="true">
+    <div class="stage">
+        <img src="~/images/login-scene.jpg" alt="" />
+        <canvas id="scene"></canvas>
+    </div>
+</div>
 <header class="topbar">
     <strong>Medical Safety Platform</strong>
 </header>
@@ -21,14 +28,14 @@
         <p class="muted">For ANDtr employees and customers.</p>
         <form asp-controller="Account" asp-action="Login" method="post">
             <div asp-validation-summary="ModelOnly" class="field-error"></div>
-            <input type="hidden" asp-for="ReturnUrl" />
+            <input type="hidden" asp-for="ReturnUrl"/>
 
             <label asp-for="Username"></label>
-            <input asp-for="Username" autocomplete="username" autofocus />
+            <input asp-for="Username" autocomplete="username" autofocus/>
             <span asp-validation-for="Username" class="field-error"></span>
 
             <label asp-for="Password"></label>
-            <input asp-for="Password" autocomplete="current-password" />
+            <input asp-for="Password" autocomplete="current-password"/>
             <span asp-validation-for="Password" class="field-error"></span>
 
             <button type="submit" class="btn">Log in</button>
@@ -40,4 +47,5 @@
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
 </body>
+<script src="~/js/login-scene.js"></script>
 </html>
