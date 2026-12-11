@@ -48,7 +48,7 @@ button.btn { border: 0; cursor: pointer; }
 
 /* Login page theme */
 .login-theme { min-height: 100vh; display: flex; flex-direction: column; color: #e8f6fb;
-    background: #0b1a26 url("../images/login-heart.jpg") 68% center / cover no-repeat fixed; }
+    background: #0b1a26; }.
 .login-theme .topbar { background: rgba(7, 20, 31, .75); border-bottom: 1px solid rgba(126, 220, 240, .25); }
 .login-theme .page.login { width: calc(100% - 2rem); box-sizing: border-box; padding: 0; margin: auto auto auto 7%; }
 .login-theme .panel { background: rgba(8, 24, 37, .78); border: 1px solid rgba(126, 220, 240, .4); border-radius: 12px;
